@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import ChartRenderer from "@/components/ChartRenderer";
 import ParticleBG from "@/components/common/particle-bg";
@@ -35,6 +35,14 @@ function updateChatTitle(chatId: string, title: string) {
 }
 
 export default function ChatPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-full text-neutral-500">Loading...</div>}>
+      <ChatPageInner />
+    </Suspense>
+  );
+}
+
+function ChatPageInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
